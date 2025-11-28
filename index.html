@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tender Platform – Functional & Feature Mapping</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f7;
+      color: #111827;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    h1, h2, h3, h4 {
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 20px;
+      margin-top: 24px;
+    }
+    h3 {
+      font-size: 16px;
+      margin-top: 16px;
+    }
+    h4 {
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      margin-right: 6px;
+      background: #e5e7eb;
+      color: #374151;
+    }
+    .tag-page {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .tag-stage {
+      background: #ecfdf3;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    .stage {
+      border-top: 1px solid #e5e7eb;
+      padding-top: 16px;
+      margin-top: 24px;
+    }
+    .stage:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .submodule {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+    .pages {
+      font-size: 12px;
+      color: #4b5563;
+      margin-bottom: 4px;
+    }
+    .pages code {
+      font-size: 11px;
+      background: #111827;
+      color: #e5e7eb;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    ul.features {
+      list-style: none;
+      padding-left: 0;
+      margin: 4px 0 0;
+    }
+    ul.features > li {
+      margin-bottom: 4px;
+      padding-left: 16px;
+      position: relative;
+      font-size: 13px;
+    }
+    ul.features > li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #6b7280;
+    }
+    .level-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+    .value-highlight {
+      font-size: 12px;
+      color: #16a34a;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Tender Platform – Functional & Feature Mapping</h1>
+    <p style="font-size:13px; color:#4b5563; margin-bottom:8px;">
+      Lifecycle → Modules → Submodules → Features, with explicit mapping to UI pages.
+    </p>
+    <p style="font-size:11px; color:#6b7280;">
+      Legend:
+      <span class="tag tag-stage">Lifecycle Stage</span>
+      <span class="tag">Module / Submodule</span>
+      <span class="tag tag-page">UI Page</span>
+    </p>
+
+    <!-- 1. INTAKE & PRE-EVALUATION -->
+    <section class="stage" id="stage-intake">
+      <div class="tag tag-stage">Stage 1: Intake & Pre-Evaluation</div>
+      <h2>1. Intake & Pre-Evaluation</h2>
+      <p style="font-size:13px; color:#4b5563;">
+        Objective: Convert messy tender documents into a clean, structured and validated dataset ready for evaluation.
+      </p>
+
+      <!-- 1.1 Document Intelligence & Validation -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>1.1 Document Intelligence & Validation</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Tender Intake Page</span>
+          <code>TenderIntakePage.tsx</code>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="TenderIntakePage">Upload of RFP, BOQ, SOW, addendums and supporting documents.</li>
+          <li data-page="TenderIntakePage">Automatic document type classification (RFP / SOW / BOQ / BOM / BOS).</li>
+          <li data-page="TenderIntakePage">File format validation (allowed types, size limits, corruption check).</li>
+          <li data-page="TenderIntakePage">Mandatory section presence check (e.g., eligibility, evaluation criteria, submission instructions).</li>
+          <li data-page="TenderIntakePage">Version & addendum tracking at tender level.</li>
+          <li data-page="TenderIntakePage">Vendor registration / profile cross-check for each submitted bid (basic compliance).</li>
+          <li data-page="TenderIntakePage">Timeline validation (submission deadlines, clarifications window, evaluation period).</li>
+        </ul>
+        <div class="value-highlight">
+          → Business value: Avoids invalid tenders entering evaluation and reduces manual scrutiny time.
+        </div>
+      </div>
+
+      <!-- 1.2 Normalization & Structuring -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>1.2 Data Normalization & Structuring</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Tender Intake Page</span>
+          <code>TenderIntakePage.tsx</code>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="TenderIntakePage">Automatic unit harmonization (e.g., kg → kilograms; m² → square meters).</li>
+          <li data-page="TenderIntakePage">Date format standardization (e.g., MM/DD/YYYY → YYYY-MM-DD).</li>
+          <li data-page="TenderIntakePage">Currency normalization and identification of mixed-currency issues.</li>
+          <li data-page="TenderIntakePage">Extraction of BOQ line items and mapping to structured fields.</li>
+          <li data-page="TenderIntakePage">Automatic tender category tagging (WORKS / SERVICES / SUPPLIES / CONSULTANCY) based on content.</li>
+          <li data-page="TenderIntakePage">Department mapping using rules and RAK department catalog.</li>
+        </ul>
+      </div>
+
+      <!-- 1.3 Error Analytics -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>1.3 Vendor Error Analytics</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Tender Intake Page</span>
+          <code>TenderIntakePage.tsx</code> – Vendor Error Heatmap, KPI Widgets
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="TenderIntakePage">Vendor Error Heatmap showing document-level and line-level error counts.</li>
+          <li data-page="TenderIntakePage">Drill down to see mismatched units, missing values, invalid dates per vendor.</li>
+          <li data-page="TenderIntakePage">KPI widgets summarizing validation status (completed / pending / warning).</li>
+          <li data-page="TenderIntakePage">Normalization log displaying before/after value transformations for audit.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. EVALUATION EXECUTION -->
+    <section class="stage" id="stage-evaluation">
+      <div class="tag tag-stage">Stage 2: Evaluation Execution</div>
+      <h2>2. Evaluation Execution</h2>
+      <p style="font-size:13px; color:#4b5563;">
+        Objective: Enable structured, fair and efficient scoring across technical, financial and other criteria.
+      </p>
+
+      <!-- 2.1 Evaluation Setup & Weighting -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>2.1 Evaluation Setup & Weighting</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Tender Overview Page</span> <code>TenderOverviewPage.tsx</code>,
+          <span class="tag tag-page">Evaluation Matrix Page</span> <code>EvaluationMatrixPage.tsx</code>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="TenderOverviewPage">Visual configuration of financial vs technical weightings as pie/bar charts.</li>
+          <li data-page="TenderOverviewPage">Definition of key requirements and evaluation rules extracted from RFP.</li>
+          <li data-page="TenderOverviewPage">Financial scoring rule setup (lowest cost, relative weighting, disqualification logic).</li>
+          <li data-page="TenderOverviewPage">Technical scoring rule setup (scales, minimum threshold, must-have criteria).</li>
+          <li data-page="EvaluationMatrixPage">Definition of sub-criteria (Subcategory Weightages) and mapping to evaluation matrix columns.</li>
+          <li data-page="EvaluationMatrixPage">Tender-level filtering by department, category, phase.</li>
+        </ul>
+      </div>
+
+      <!-- 2.2 Technical & Financial Scoring -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>2.2 Technical & Financial Scoring</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Evaluation Matrix Page</span>
+          <code>EvaluationMatrixPage.tsx</code>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="EvaluationMatrixPage">Evaluation matrix with vendors on one axis and criteria on the other.</li>
+          <li data-page="EvaluationMatrixPage">Per-cell scoring with AI confidence, showing AI-generated vs human-edited scores.</li>
+          <li data-page="EvaluationMatrixPage">Chair view vs evaluator view (role-based access and locking of scores).</li>
+          <li data-page="EvaluationMatrixPage">Category tabs – technical, financial, ESG, innovation.</li>
+          <li data-page="EvaluationMatrixPage">KPI widgets for average weight utilization, score variance, and time spent.</li>
+        </ul>
+      </div>
+
+      <!-- 2.3 Evaluation Breakdown & Analytics -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>2.3 Evaluation Breakdown & Analytics</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Evaluation Breakdown Page</span>
+          <code>EvaluationBreakdownPage.tsx</code>,
+          <span class="tag tag-page">Evaluation Matrix Page</span>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="EvaluationBreakdownPage">Breakdown of overall score by vendor, criterion, and evaluator.</li>
+          <li data-page="EvaluationBreakdownPage">Variance analytics to detect outlier scores among evaluators.</li>
+          <li data-page="EvaluationBreakdownPage">Drill down views for specific vendors and criteria.</li>
+          <li data-page="EvaluationMatrixPage">Variance radar chart to highlight imbalance across key dimensions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. INTEGRITY & GOVERNANCE -->
+    <section class="stage" id="stage-integrity">
+      <div class="tag tag-stage">Stage 3: Integrity & Governance</div>
+      <h2>3. Integrity & Governance</h2>
+      <p style="font-size:13px; color:#4b5563;">
+        Objective: Detect bias, hidden relationships and integrity risks across evaluators and vendors.
+      </p>
+
+      <!-- 3.1 Bias & Network Risk -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>3.1 Bias & Network Risk Analytics</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Integrity Analytics Page</span>
+          <code>IntegrityAnalyticsPage.tsx</code>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="IntegrityAnalyticsPage">Integrity score per tender, evaluator and vendor.</li>
+          <li data-page="IntegrityAnalyticsPage">Network graph of evaluator ↔ vendor ↔ department relationships.</li>
+          <li data-page="IntegrityAnalyticsPage">Suspicious edges (high correlation, repeated patterns) highlighted in the graph.</li>
+          <li data-page="IntegrityAnalyticsPage">AI causal analysis explaining root causes of low integrity scores.</li>
+          <li data-page="IntegrityAnalyticsPage">Flagged evaluators list with bias scores and context.</li>
+        </ul>
+      </div>
+
+      <!-- 3.2 Integrity KPI & Time Windows -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>3.2 Integrity KPIs & Date Filters</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Integrity Analytics Page</span>,
+          <span class="tag tag-page">Leadership Dashboard Page</span>
+          <code>LeadershipDashboardPage.tsx</code>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="IntegrityAnalyticsPage">Filter integrity analytics by department, category, tender and date range.</li>
+          <li data-page="IntegrityAnalyticsPage">Calendar picker for investigative windows.</li>
+          <li data-page="LeadershipDashboardPage">Heatmap of integrity scores across departments/tenders.</li>
+          <li data-page="LeadershipDashboardPage">Critical alerts and high-risk tenders surfaced for leadership.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. RECOMMENDATION & QUERIES -->
+    <section class="stage" id="stage-recommendation">
+      <div class="tag tag-stage">Stage 4: Recommendation & Clarifications</div>
+      <h2>4. Evaluation Insights & Recommendations</h2>
+      <p style="font-size:13px; color:#4b5563;">
+        Objective: Translate analytics and gaps into clear recommendations and queries before award.
+      </p>
+
+      <!-- 4.1 Gap & Observation Engine -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>4.1 Gap & Observation Engine</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Evaluation Recommendation Page</span>
+          <code>EvaluationRecommendationPage.tsx</code>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="EvaluationRecommendationPage">Automatic detection of scope gaps between RFP and vendor proposals.</li>
+          <li data-page="EvaluationRecommendationPage">Observation cards with problem, conclusion and recommended action.</li>
+          <li data-page="EvaluationRecommendationPage">Company-specific as well as generic/addendum-level observations.</li>
+          <li data-page="EvaluationRecommendationPage">Tabs for gaps, risks, compliance notes and suggested amendments.</li>
+        </ul>
+      </div>
+
+      <!-- 4.2 Government & Internal Queries -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>4.2 Government & Internal Queries</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Evaluation Recommendation Page</span>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="EvaluationRecommendationPage">AI-powered generation of queries to vendors and internal government stakeholders.</li>
+          <li data-page="EvaluationRecommendationPage">Company dropdown to generate targeted queries using that company’s docs plus common docs.</li>
+          <li data-page="EvaluationRecommendationPage">Structured table of queries (type, recipient, impact, due date).</li>
+          <li data-page="EvaluationRecommendationPage">Support for addendum text preparation based on findings.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. JUSTIFICATION & AWARD -->
+    <section class="stage" id="stage-justification">
+      <div class="tag tag-stage">Stage 5: Justification & Award</div>
+      <h2>5. Justification & Award Documentation</h2>
+      <p style="font-size:13px; color:#4b5563;">
+        Objective: Produce a complete, audit-ready justification report and manage award approvals.
+      </p>
+
+      <!-- 5.1 Justification Composer -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>5.1 Justification Composer</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Justification Composer Page</span>
+          <code>JustificationComposerPage.tsx</code>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="JustificationComposerPage">AI-generated sections for award justification based on evaluation + integrity results.</li>
+          <li data-page="JustificationComposerPage">Side-by-side comparison of AI draft vs final edited text.</li>
+          <li data-page="JustificationComposerPage">Inline comments and discussion thread per section.</li>
+          <li data-page="JustificationComposerPage">KPI widgets for AI coverage, approval rate and clarity score.</li>
+          <li data-page="JustificationComposerPage">Export of final justification as PDF or official report format.</li>
+        </ul>
+      </div>
+
+      <!-- 5.2 Award Approval -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>5.2 Award Approval & Locking</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Justification Composer Page</span>,
+          <span class="tag tag-page">Leadership Dashboard Page</span>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="JustificationComposerPage">Status management: Draft → Review → Finalized for justification documents.</li>
+          <li data-page="LeadershipDashboardPage">Visibility of tenders nearing award, pending approvals and blocked tenders.</li>
+          <li data-page="JustificationComposerPage">Finalization action that locks content and logs approver details.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. LEADERSHIP & PORTFOLIO ANALYTICS -->
+    <section class="stage" id="stage-leadership">
+      <div class="tag tag-stage">Stage 6: Leadership & Portfolio Analytics</div>
+      <h2>6. Leadership & Portfolio Analytics</h2>
+      <p style="font-size:13px; color:#4b5563;">
+        Objective: Give executives a cross-tender view of performance, risk, duration and vendor health.
+      </p>
+
+      <!-- 6.1 Tender Portfolio Overview -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>6.1 Tender Portfolio Overview</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Leadership Dashboard Page</span>
+          <code>LeadershipDashboardPage.tsx</code>,
+          <span class="tag tag-page">Tender Article / Procurement Dashboard Page</span>
+          <code>TenderArticlePage.tsx</code>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="LeadershipDashboardPage">Active tenders overview with counts by department, category and phase.</li>
+          <li data-page="LeadershipDashboardPage">Average evaluation duration and trend lines vs target.</li>
+          <li data-page="LeadershipDashboardPage">Compliance rate widgets with drill down to departments.</li>
+          <li data-page="TenderArticlePage">Procurement dashboard for a specific tender with executive access badge.</li>
+        </ul>
+      </div>
+
+      <!-- 6.2 Risk & Vendor Analytics -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>6.2 Risk & Vendor Analytics</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Leadership Dashboard Page</span>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="LeadershipDashboardPage">Critical alerts for high-risk tenders based on integrity and delays.</li>
+          <li data-page="LeadershipDashboardPage">Vendor analytics – average bid values, performance and top performers.</li>
+          <li data-page="LeadershipDashboardPage">Compliance leaderboard by department.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. INTEGRATION MANAGEMENT -->
+    <section class="stage" id="stage-integration">
+      <div class="tag tag-stage">Stage 7: Integration & Ecosystem</div>
+      <h2>7. Integration & Ecosystem Management</h2>
+      <p style="font-size:13px; color:#4b5563;">
+        Objective: Ensure the platform stays connected with ERP, finance, vendor registry and document systems.
+      </p>
+
+      <!-- 7.1 Integration Inventory & Status -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>7.1 Integration Inventory & Health</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Integration Management Page</span>
+          <code>IntegrationManagementPage.tsx</code>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="IntegrationManagementPage">Catalog of all integrations (ERP, Procurement Portals, Finance, HRMS, Document, Vendor).</li>
+          <li data-page="IntegrationManagementPage">Status indicators (active / inactive / configuring / error).</li>
+          <li data-page="IntegrationManagementPage">Last sync time and number of records synced per integration.</li>
+          <li data-page="IntegrationManagementPage">Data flow direction (inbound / outbound / bidirectional).</li>
+          <li data-page="IntegrationManagementPage">Authentication method summary (API Key, OAuth 2.0, SAML, Basic Auth).</li>
+        </ul>
+      </div>
+
+      <!-- 7.2 Department & Use-Case Mapping -->
+      <div class="submodule">
+        <div class="level-label">Level 2 – Module</div>
+        <h3>7.2 Department & Use-Case Mapping</h3>
+        <div class="pages">
+          Primary UI:
+          <span class="tag tag-page">Integration Management Page</span>
+        </div>
+        <h4>Level 3 – Features</h4>
+        <ul class="features">
+          <li data-page="IntegrationManagementPage">Mapping of each integration to relevant departments (Procurement, Finance, HR, etc.).</li>
+          <li data-page="IntegrationManagementPage">Short description of what each integration powers (e.g., budget check, vendor eligibility, document sync).</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
